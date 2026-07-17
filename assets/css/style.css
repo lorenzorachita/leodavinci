@@ -698,6 +698,7 @@
             display: flex;
             flex-direction: column;
             align-self: stretch;
+            will-change: transform, box-shadow;
         }
 
         .project-card:hover {
@@ -1305,6 +1306,15 @@
         .project-card:hover .carousel-slide img {
             transform: scale(1.05);
         }
+        .carousel-slide .photo-badge {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .carousel-slide.active .photo-badge {
+            opacity: 1;
+            visibility: visible;
+        }
         .carousel-btn {
             position: absolute;
             top: 50%;
@@ -1733,10 +1743,11 @@
         .html5-video-custom {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain !important;
             display: block;
             border: 0;
             outline: none;
+            background: #02050e;
         }
 
         .video-controls-overlay {
@@ -1940,11 +1951,14 @@
         .custom-cursor-dot, .custom-cursor-ring {
             pointer-events: none;
             position: fixed;
+            top: 0;
+            left: 0;
             border-radius: 50%;
             z-index: 9999;
-            transform: translate(-50%, -50%);
+            transform: translate3d(0, 0, 0) translate(-50%, -50%);
             transition: opacity 0.3s ease, transform 0.1s ease-out;
             opacity: 0;
+            will-change: transform;
         }
         .custom-cursor-dot {
             width: 8px;

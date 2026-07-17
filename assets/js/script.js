@@ -89,6 +89,9 @@
 
             function updateCarousel() {
                 if (track) track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                slides.forEach((slide, idx) => {
+                    slide.classList.toggle('active', idx === currentIndex);
+                });
                 dots.forEach((dot, idx) => {
                     dot.classList.toggle('active', idx === currentIndex);
                 });
@@ -236,7 +239,7 @@
     }
 
     function closeLightbox(e) {
-        if (e.target.id === 'lightboxModal' || e.target.id === 'lightboxImg') {
+        if (e.target.id === 'lightboxModal' || e.target.id === 'lightboxInner' || e.target.id === 'lightboxImg') {
             closeLightboxDirect();
         }
     }
@@ -534,10 +537,8 @@
             ringX += (mouseX - ringX) * 0.15;
             ringY += (mouseY - ringY) * 0.15;
 
-            dot.style.left = `${dotX}px`;
-            dot.style.top = `${dotY}px`;
-            ring.style.left = `${ringX}px`;
-            ring.style.top = `${ringY}px`;
+            dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
 
             requestAnimationFrame(render);
         }
