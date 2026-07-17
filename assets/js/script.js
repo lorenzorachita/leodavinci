@@ -509,63 +509,7 @@
         });
     }
 
-    // ── Custom Cursor ──
-    function initCustomCursor() {
-        const dot = document.querySelector('.custom-cursor-dot');
-        const ring = document.querySelector('.custom-cursor-ring');
-        if (!dot || !ring) return;
 
-        let mouseX = 0, mouseY = 0;
-        let ringX = 0, ringY = 0;
-        let dotX = 0, dotY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            dot.style.opacity = '1';
-            ring.style.opacity = '1';
-        });
-
-        window.addEventListener('mouseout', () => {
-            dot.style.opacity = '0';
-            ring.style.opacity = '0';
-        });
-
-        function render() {
-            dotX += (mouseX - dotX) * 0.3;
-            dotY += (mouseY - dotY) * 0.3;
-            ringX += (mouseX - ringX) * 0.15;
-            ringY += (mouseY - ringY) * 0.15;
-
-            dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
-            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-
-            requestAnimationFrame(render);
-        }
-        requestAnimationFrame(render);
-
-        const interactiveElements = document.querySelectorAll('a, button, .cv-visual, .contact-card, .filter-btn, [role="button"]');
-        interactiveElements.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                document.body.classList.add('custom-cursor-hover');
-            });
-            el.addEventListener('mouseleave', () => {
-                document.body.classList.remove('custom-cursor-hover');
-            });
-        });
-
-        const iframes = document.querySelectorAll('iframe');
-        iframes.forEach(iframe => {
-            iframe.addEventListener('mouseenter', () => {
-                dot.style.opacity = '0';
-                ring.style.opacity = '0';
-            });
-            iframe.addEventListener('mouseleave', () => {
-                dot.style.opacity = '1';
-                ring.style.opacity = '1';
-            });
-        });
-    }
 
     // ── Card Spotlight Hover Effect ──
     function initCardSpotlight() {
@@ -838,7 +782,6 @@
         initTypingEffect();
         initScrollSpy();
         initProjectsFilter();
-        initCustomCursor();
         initSkillsAnimation();
         initCardSpotlight();
         initHeaderScroll();
