@@ -136,15 +136,49 @@
                 img.style.cursor = 'zoom-in';
                 img.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    lightboxImages = imgs.map(i => i.src);
+                    lightboxImages = imgs.map(i => ({
+                        src: i.src,
+                        title: i.getAttribute('data-title') || '',
+                        details: i.getAttribute('data-details') || '',
+                        consigne: i.getAttribute('data-consigne') || ''
+                    }));
                     lightboxCurrentIndex = idx;
                     openLightbox();
                 });
             });
         });
 
+        function updateCaptions(currentItem) {
+            const titleEl = document.getElementById('lightboxTitle');
+            const detailsEl = document.getElementById('lightboxDetails');
+            const consigneEl = document.getElementById('lightboxConsigne');
+            const headerEl = document.getElementById('lightboxCaptionHeader');
+            const footerEl = document.getElementById('lightboxCaptionFooter');
+
+            if (titleEl && detailsEl && headerEl) {
+                if (currentItem.title || currentItem.details) {
+                    titleEl.textContent = currentItem.title;
+                    detailsEl.textContent = currentItem.details;
+                    headerEl.style.display = 'block';
+                } else {
+                    headerEl.style.display = 'none';
+                }
+            }
+
+            if (consigneEl && footerEl) {
+                if (currentItem.consigne) {
+                    consigneEl.textContent = currentItem.consigne;
+                    footerEl.style.display = 'block';
+                } else {
+                    footerEl.style.display = 'none';
+                }
+            }
+        }
+
         function openLightbox() {
-            modalImg.src = lightboxImages[lightboxCurrentIndex];
+            const currentItem = lightboxImages[lightboxCurrentIndex];
+            modalImg.src = currentItem.src;
+            updateCaptions(currentItem);
             modal.style.display = 'flex';
             
             if (lightboxImages.length > 1) {
@@ -165,7 +199,9 @@
             modalImg.style.transform = 'scale(0.95)';
             setTimeout(() => {
                 lightboxCurrentIndex = newIndex;
-                modalImg.src = lightboxImages[lightboxCurrentIndex];
+                const currentItem = lightboxImages[lightboxCurrentIndex];
+                modalImg.src = currentItem.src;
+                updateCaptions(currentItem);
                 setTimeout(() => {
                     modalImg.style.opacity = 1;
                     modalImg.style.transform = 'scale(1)';
