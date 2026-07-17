@@ -1947,55 +1947,7 @@
             }
         }
 
-        /* ── Custom Cursor Styles ── */
-        .custom-cursor-dot, .custom-cursor-ring {
-            pointer-events: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            border-radius: 50%;
-            z-index: 9999;
-            transform: translate3d(0, 0, 0) translate(-50%, -50%);
-            transition: opacity 0.3s ease, transform 0.1s ease-out;
-            opacity: 0;
-            will-change: transform;
-        }
-        .custom-cursor-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-light);
-            box-shadow: 0 0 8px var(--accent-light);
-            transition: width 0.2s, height 0.2s, background-color 0.2s, box-shadow 0.2s;
-        }
-        .custom-cursor-ring {
-            width: 30px;
-            height: 30px;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            transition: width 0.25s, height 0.25s, border-color 0.25s, background-color 0.25s, opacity 0.25s, box-shadow 0.25s;
-        }
-        .custom-cursor-hover .custom-cursor-dot {
-            width: 12px;
-            height: 12px;
-            background-color: var(--accent);
-            box-shadow: 0 0 12px var(--accent);
-        }
-        .custom-cursor-hover .custom-cursor-ring {
-            width: 52px;
-            height: 52px;
-            background-color: rgba(59, 130, 246, 0.15);
-            border-color: var(--accent-light);
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
-        }
-        @media (max-width: 1024px) {
-            .custom-cursor-dot, .custom-cursor-ring {
-                display: none;
-            }
-        }
-        @media (min-width: 1025px) {
-            html, body, a, button, .filter-btn, .contact-card, .cv-visual, .project-card, .player-btn, .carousel-btn, [role="button"] {
-                cursor: none !important;
-            }
-        }
+
 
         /* ── Section Watermark Styles ── */
         section {
